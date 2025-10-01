@@ -1,0 +1,42 @@
+﻿# OneWayAntiDestroy Configuration File
+# Plugin para proteger itens contra destruicao
+
+# Lista de itens protegidos (usar nomes do Material do Bukkit)
+# Exemplos: DIAMOND, NETHERITE_INGOT, ELYTRA, etc.
+protected-items:
+  - DIAMOND
+  - DIAMOND_BLOCK
+  - NETHERITE_INGOT
+  - NETHERITE_BLOCK
+  - ELYTRA
+  - TOTEM_OF_UNDYING
+  - ENCHANTED_GOLDEN_APPLE
+
+# Configuracoes de protecao por tipo de destruicao
+protection:
+  # Protecao contra fogo
+  fire:
+    enabled: true
+
+  # Protecao contra explosoes (creeper, TNT, etc)
+  explosion:
+    enabled: true
+
+  # Protecao contra void (queda abaixo de Y=0)
+  void:
+    enabled: true
+
+  # Protecao contra cactos
+  cactus:
+    enabled: true
+
+  # Protecao contra lava
+  lava:
+    enabled: true
+
+  # Protecao contra despawn natural (itens que desaparecem apos 5 minutos)
+  despawn:
+    enabled: true
+
+# Ativar mensagens de debug no console
+debug: false

@@ -1,0 +1,5 @@
+name: OneWayAntiDestroy
+version: '1.0.0'
+main: net.onewaycraft.oneWayAntiDestroy.OneWayAntiDestroy
+api-version: '1.21'
+folia-supported: true

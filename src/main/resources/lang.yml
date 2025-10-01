@@ -1,0 +1,34 @@
+﻿# OneWayAntiDestroy Language File
+# Use & para codigos de cor (exemplo: &a = verde, &c = vermelho, &e = amarelo)
+
+# Mensagens do sistema
+plugin:
+  enabled: "&a[OneWayAntiDestroy] Plugin ativado com sucesso!"
+  disabled: "&c[OneWayAntiDestroy] Plugin desativado!"
+  reload: "&a[OneWayAntiDestroy] Configuracoes recarregadas!"
+  reload-error: "&c[OneWayAntiDestroy] Erro ao recarregar configuracoes!"
+
+# Mensagens de protecao (para debug)
+protection:
+  fire: "&e[Protecao] Item protegido contra fogo: {item}"
+  explosion: "&e[Protecao] Item protegido contra explosao: {item}"
+  void: "&e[Protecao] Item protegido contra void: {item}"
+  cactus: "&e[Protecao] Item protegido contra cacto: {item}"
+  lava: "&e[Protecao] Item protegido contra lava: {item}"
+  despawn: "&e[Protecao] Item protegido contra despawn: {item}"
+
+# Mensagens de erro
+error:
+  no-permission: "&cVoce nao tem permissao para executar este comando!"
+  invalid-material: "&cMaterial invalido: {material}"
+  command-usage: "&cUso correto: {usage}"
+
+# Mensagens de comando
+command:
+  help-header: "&e&l==== OneWayAntiDestroy ====\n"
+  help-reload: "&a/owad reload &7- Recarregar configuracoes"
+  help-list: "&a/owad list &7- Listar itens protegidos"
+  help-footer: "&e&l=========================="
+  list-header: "&e&lItens Protegidos:"
+  list-item: "&7- &a{item}"
+  list-empty: "&cNenhum item protegido configurado!"
