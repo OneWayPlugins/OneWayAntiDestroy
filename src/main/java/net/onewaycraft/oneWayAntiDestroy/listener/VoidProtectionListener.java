@@ -3,6 +3,7 @@ package net.onewaycraft.oneWayAntiDestroy.listener;
 import net.onewaycraft.oneWayAntiDestroy.OneWayAntiDestroy;
 import net.onewaycraft.oneWayAntiDestroy.enums.DestructionType;
 import net.onewaycraft.oneWayAntiDestroy.service.ProtectionService;
+import net.onewaycraft.oneWayAntiDestroy.service.VoidRespawnService;
 import net.onewaycraft.oneWayAntiDestroy.util.SchedulerUtil;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -20,11 +21,13 @@ import java.util.UUID;
 public class VoidProtectionListener implements Listener {
 
     private final ProtectionService protectionService;
+    private final VoidRespawnService voidRespawnService;
     private final OneWayAntiDestroy plugin;
     private final Set<UUID> monitoredItems;
 
-    public VoidProtectionListener(ProtectionService protectionService, OneWayAntiDestroy plugin) {
+    public VoidProtectionListener(ProtectionService protectionService, VoidRespawnService voidRespawnService, OneWayAntiDestroy plugin) {
         this.protectionService = protectionService;
+        this.voidRespawnService = voidRespawnService;
         this.plugin = plugin;
         this.monitoredItems = new HashSet<>();
     }
@@ -88,7 +91,11 @@ public class VoidProtectionListener implements Listener {
     }
 
     private void handleVoidProtection(Item item) {
-        teleportToSafety(item);
+        if (voidRespawnService.shouldRespawn(item)) {
+            voidRespawnService.respawn(item);
+        } else {
+            teleportToSafety(item);
+        }
     }
 
     private void teleportToSafety(Item item) {

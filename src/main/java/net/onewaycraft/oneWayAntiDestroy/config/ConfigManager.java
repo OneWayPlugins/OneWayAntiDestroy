@@ -15,6 +15,7 @@ public class ConfigManager {
     private final JavaPlugin plugin;
     private FileConfiguration config;
     private Set<Material> protectedItems;
+    private VoidRespawnConfig voidRespawnConfig;
     
     public ConfigManager(JavaPlugin plugin) {
         this.plugin = plugin;
@@ -26,6 +27,7 @@ public class ConfigManager {
         plugin.reloadConfig();
         this.config = plugin.getConfig();
         loadProtectedItems();
+        loadVoidRespawnConfig();
     }
     
     private void loadProtectedItems() {
@@ -57,5 +59,17 @@ public class ConfigManager {
     
     public boolean isDebugEnabled() {
         return config.getBoolean("debug", false);
+    }
+
+    public VoidRespawnConfig getVoidRespawnConfig() {
+        return voidRespawnConfig;
+    }
+
+    private void loadVoidRespawnConfig() {
+        if (voidRespawnConfig == null) {
+            voidRespawnConfig = new VoidRespawnConfig(config);
+        } else {
+            voidRespawnConfig.load(config);
+        }
     }
 }

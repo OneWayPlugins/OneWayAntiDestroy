@@ -1,5 +1,5 @@
-﻿# OneWayAntiDestroy Configuration File
-# Plugin para proteger itens contra destruicao
+# OneWayAntiDestroy Configuration File
+# Plugin para proteger itens contra destruição
 
 # Lista de itens protegidos (usar nomes do Material do Bukkit)
 # Exemplos: DIAMOND, NETHERITE_INGOT, ELYTRA, etc.
@@ -12,30 +12,51 @@ protected-items:
   - TOTEM_OF_UNDYING
   - ENCHANTED_GOLDEN_APPLE
 
-# Configuracoes de protecao por tipo de destruicao
+# Configurações de proteção por tipo de destruição
 protection:
-  # Protecao contra fogo
+  # Proteção contra fogo
   fire:
     enabled: true
 
-  # Protecao contra explosoes (creeper, TNT, etc)
+  # Proteção contra explosões (creeper, TNT, etc)
   explosion:
     enabled: true
 
-  # Protecao contra void (queda abaixo de Y=0)
+  # Proteção contra void (queda abaixo de Y=0)
   void:
     enabled: true
+    # Configuração de respawn do item ao cair no void
+    respawn:
+      # Habilitar/desabilitar o respawn em coordenada aleatória
+      enabled: false
+      # Raio máximo (em blocos) para gerar coordenada aleatória de respawn
+      radius: 1000
+      # Mundo de destino onde o item irá renascer
+      target-world: "world"
+      # Lista de mundos onde o respawn é permitido (o item precisa cair no void em um desses mundos)
+      allowed-worlds:
+        - "world"
+        - "world_nether"
+        - "world_the_end"
+      # Se o item for um bloco, colocá-lo diretamente no mundo em vez de dropar como item
+      place-block: false
+      # Enviar aviso no chat para todos os jogadores informando a localização do item respawnado
+      broadcast-chat: true
 
-  # Protecao contra cactos
+  # Proteção contra cactos
   cactus:
     enabled: true
 
-  # Protecao contra lava
+  # Proteção contra lava
   lava:
     enabled: true
 
-  # Protecao contra despawn natural (itens que desaparecem apos 5 minutos)
+  # Proteção contra despawn natural (itens que desaparecem após 5 minutos)
   despawn:
+    enabled: true
+
+  # Proteção contra colocação no enderchest
+  enderchest:
     enabled: true
 
 # Ativar mensagens de debug no console
